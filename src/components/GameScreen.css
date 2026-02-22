@@ -1,0 +1,705 @@
+/* =============================================
+   Fortune Session - GameScreen CSS
+   ============================================= */
+
+.game-screen {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0a0a1a 0%, #1a1025 40%, #0d0d2b 100%);
+    color: #e0dff0;
+    display: flex;
+    flex-direction: column;
+    max-width: 430px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Header */
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: rgba(15, 15, 35, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.char-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.char-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.char-name-sm {
+    font-weight: 700;
+    font-size: 15px;
+    color: #fff;
+}
+
+.char-job-sm {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Session Area */
+.session-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 20px;
+    overflow-y: auto;
+}
+
+/* Session Intro */
+.session-intro {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.session-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    margin-bottom: 16px;
+    animation: floatBounce 3s ease-in-out infinite;
+}
+
+.session-greeting {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.session-greeting strong {
+    color: var(--char-color, #a89dff);
+}
+
+/* Input Forms */
+.fortune-input {
+    width: 100%;
+    max-width: 420px;
+    animation: fadeSlideUp 0.6s ease-out;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.input-group input:focus {
+    border-color: var(--char-color, #a89dff);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 20px rgba(168, 157, 255, 0.15);
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.input-row {
+    display: flex;
+    gap: 12px;
+}
+
+.input-row .input-group {
+    flex: 1;
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: btnShine 3s ease-in-out infinite;
+}
+
+.submit-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.submit-btn:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Reading / Loading Animation */
+.reading-animation {
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeSlideUp 0.4s ease-out;
+}
+
+.reading-orb {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168, 157, 255, 0.6), rgba(108, 99, 255, 0.2));
+    box-shadow: 0 0 60px rgba(168, 157, 255, 0.4);
+    animation: orbPulse 1.5s ease-in-out infinite;
+}
+
+.tarot-orb {
+    background: radial-gradient(circle, rgba(255, 107, 157, 0.6), rgba(240, 147, 251, 0.2));
+    box-shadow: 0 0 60px rgba(255, 107, 157, 0.4);
+}
+
+.zodiac-orb {
+    background: radial-gradient(circle, rgba(45, 53, 97, 0.8), rgba(100, 130, 255, 0.3));
+    box-shadow: 0 0 60px rgba(100, 130, 255, 0.4);
+}
+
+.reading-animation p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 15px;
+    animation: textPulse 1.5s ease-in-out infinite;
+}
+
+/* =============================================
+   Fortune Results (공통)
+   ============================================= */
+.fortune-result {
+    width: 100%;
+    max-width: 480px;
+    animation: fadeSlideUp 0.6s ease-out;
+}
+
+.result-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.result-emoji {
+    font-size: 56px;
+    margin-bottom: 12px;
+}
+
+.result-header h3 {
+    font-size: 22px;
+    color: #fff;
+    margin: 0 0 8px;
+}
+
+.result-element {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.result-element strong {
+    color: var(--char-color, #a89dff);
+}
+
+/* Saju Pillars */
+.pillars {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.pillar {
+    flex: 1;
+    text-align: center;
+    padding: 16px 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+}
+
+.pillar-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 8px;
+}
+
+.pillar-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* Fortune Sections */
+.fortune-section {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+.fortune-section h4 {
+    font-size: 15px;
+    color: #fff;
+    margin: 0 0 8px;
+}
+
+.fortune-section p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+/* =============================================
+   Tarot Cards
+   ============================================= */
+.tarot-draw-btn {
+    font-size: 18px;
+    padding: 20px;
+    letter-spacing: 2px;
+}
+
+/* Tarot Reveal (3 cards animation) */
+.tarot-reveal {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.reveal-text {
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 24px;
+    animation: textPulse 1.5s ease-in-out infinite;
+}
+
+.tarot-cards-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+
+.tarot-card-mini {
+    width: 85px;
+    height: 120px;
+    perspective: 800px;
+    cursor: pointer;
+}
+
+.tarot-mini-back,
+.tarot-mini-front {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    backface-visibility: hidden;
+    transition: transform 0.6s ease;
+}
+
+.tarot-card-mini {
+    position: relative;
+}
+
+.tarot-mini-back {
+    background: linear-gradient(135deg, #2a1f6e 0%, #462078 100%);
+    border: 2px solid rgba(168, 157, 255, 0.3);
+    font-size: 32px;
+    z-index: 2;
+    transform: rotateY(0deg);
+}
+
+.tarot-mini-front {
+    background: linear-gradient(135deg, #1a1035 0%, #2d1f59 100%);
+    border: 2px solid rgba(240, 147, 251, 0.4);
+    transform: rotateY(180deg);
+}
+
+.tarot-mini-front span {
+    font-size: 28px;
+}
+
+.tarot-mini-front small {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 4px;
+}
+
+.tarot-card-mini.revealed .tarot-mini-back {
+    transform: rotateY(-180deg);
+}
+
+.tarot-card-mini.revealed .tarot-mini-front {
+    transform: rotateY(0deg);
+}
+
+.tarot-card-mini.reversed .tarot-mini-front {
+    transform: rotateY(0deg) rotate(180deg);
+}
+
+/* Tarot Result Cards */
+.tarot-cards-result {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.tarot-card-detail {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+}
+
+.tarot-position {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.tarot-card-face {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 12px;
+    background: linear-gradient(135deg, rgba(240, 147, 251, 0.15), rgba(255, 107, 157, 0.1));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(240, 147, 251, 0.2);
+}
+
+.tarot-card-face.reversed {
+    transform: rotate(180deg);
+}
+
+.tarot-card-emoji {
+    font-size: 32px;
+}
+
+.tarot-card-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.reversed-tag {
+    font-size: 12px;
+    color: #ff6b9d;
+    font-weight: 400;
+}
+
+.tarot-card-meaning {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+/* =============================================
+   Zodiac Grid
+   ============================================= */
+.zodiac-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.zodiac-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    color: #e0dff0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.zodiac-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(168, 157, 255, 0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.zodiac-emoji {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.zodiac-name {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.zodiac-date {
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+/* Zodiac Score */
+.zodiac-score {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.score-circle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(100, 130, 255, 0.15), rgba(168, 157, 255, 0.1));
+    border: 2px solid rgba(168, 157, 255, 0.3);
+    box-shadow: 0 0 40px rgba(168, 157, 255, 0.15);
+}
+
+.score-num {
+    font-size: 36px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+}
+
+.score-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Lucky Items */
+.lucky-items {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.lucky-item {
+    flex: 1;
+    text-align: center;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+}
+
+.lucky-label {
+    display: block;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 6px;
+}
+
+.lucky-value {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* Again / Result Button */
+.again-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.again-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: btnShine 3s ease-in-out infinite;
+}
+
+.again-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* =============================================
+   Animations
+   ============================================= */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes orbPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+@keyframes textPulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes btnShine {
+    0% {
+        left: -100%;
+    }
+
+    50% {
+        left: 100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* =============================================
+   Responsive
+   ============================================= */
+@media (max-width: 420px) {
+    .zodiac-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tarot-cards-row {
+        gap: 10px;
+    }
+
+    .tarot-card-mini {
+        width: 70px;
+        height: 100px;
+    }
+
+    .pillars {
+        flex-direction: column;
+    }
+}
+
+/* Tarot Comprehensive Reading */
+.tarot-comprehensive-reading {
+    margin-top: 24px;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3px solid #f093fb;
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+}
+
+.tarot-comprehensive-reading h4 {
+    font-size: 16px;
+    color: #f093fb;
+    margin-bottom: 14px;
+    font-weight: 700;
+}
+
+.tarot-comprehensive-reading .reading-text {
+    font-size: 14px;
+    line-height: 1.85;
+    color: rgba(255, 255, 255, 0.82);
+    word-break: keep-all;
+    text-align: left;
+}

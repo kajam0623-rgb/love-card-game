@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@700&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary: #FF6B9D;
+  --secondary: #6C63FF;
+  --dark: #0f0c1d;
+  --dark2: #1a1530;
+  --text: #f0eef8;
+  --text-muted: #9d96c4;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.app {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+button {
+  cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+  border: none;
+  outline: none;
+}
+
+a {
+  color: var(--primary);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4a4070;
+  border-radius: 2px;
+}

@@ -1,0 +1,372 @@
+.card-select {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at 30% 20%, #1e0b3e 0%, #0f0c1d 60%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    overflow: auto;
+    gap: 2rem;
+    position: relative;
+}
+
+/* Ambient particles */
+.card-select::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(1px 1px at 20% 30%, rgba(168, 157, 255, 0.4), transparent),
+        radial-gradient(1px 1px at 60% 20%, rgba(240, 147, 251, 0.3), transparent),
+        radial-gradient(1px 1px at 80% 70%, rgba(108, 99, 255, 0.3), transparent),
+        radial-gradient(1px 1px at 40% 80%, rgba(245, 87, 108, 0.2), transparent),
+        radial-gradient(1.5px 1.5px at 10% 60%, rgba(168, 157, 255, 0.3), transparent),
+        radial-gradient(1.5px 1.5px at 90% 40%, rgba(240, 147, 251, 0.2), transparent);
+    pointer-events: none;
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.6;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.select-header {
+    text-align: center;
+    z-index: 1;
+}
+
+.select-title {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #fff, #c4baff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.select-sub {
+    color: #7a73a8;
+    font-size: 0.9rem;
+    margin-top: 0.4rem;
+}
+
+.cards-grid {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    z-index: 1;
+}
+
+/* 3D card flip */
+.char-card-wrap {
+    perspective: 1200px;
+    width: 240px;
+    height: 340px;
+    cursor: pointer;
+}
+
+.char-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.char-card-wrap.flipped .char-card-inner {
+    transform: rotateY(180deg);
+}
+
+.char-card-front,
+.char-card-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+/* Front - Premium card design */
+.char-card-front {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    position: relative;
+}
+
+/* Shimmer sweep effect */
+.char-card-front::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background: linear-gradient(45deg,
+            transparent 30%,
+            rgba(255, 255, 255, 0.08) 45%,
+            rgba(255, 255, 255, 0.15) 50%,
+            rgba(255, 255, 255, 0.08) 55%,
+            transparent 70%);
+    animation: shimmer 3s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%) rotate(25deg);
+    }
+
+    100% {
+        transform: translateX(100%) rotate(25deg);
+    }
+}
+
+/* Decorative border pattern */
+.char-card-front::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.card-glow {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    filter: blur(50px);
+    opacity: 0.35;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%);
+}
+
+.char-card-wrap:hover .char-card-front {
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.char-card-wrap:hover .char-card-inner {
+    transform: translateY(-10px);
+}
+
+.char-card-wrap.flipped:hover .char-card-inner {
+    transform: rotateY(180deg) translateY(-10px);
+}
+
+.card-char-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    animation: cardFloat 3s ease-in-out infinite;
+    position: relative;
+    z-index: 3;
+}
+
+.card-illustration {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes cardFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.card-name {
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 3;
+}
+
+.card-job {
+    background: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.9);
+    padding: 0.35rem 1rem;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 3;
+}
+
+.card-hint {
+    position: absolute;
+    bottom: 16px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.75rem;
+    z-index: 3;
+    animation: hintBlink 2s ease-in-out infinite;
+}
+
+@keyframes hintBlink {
+
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* Back */
+.char-card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(145deg, #1e1a3a, #16132e);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.back-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
+}
+
+.back-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.back-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.back-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.back-age {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.back-body {
+    flex: 1;
+    padding: 0.8rem 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.back-job {
+    font-size: 0.82rem;
+    color: #c4baff;
+}
+
+.back-personality {
+    font-size: 0.82rem;
+    color: #d4a8ff;
+}
+
+.back-desc {
+    font-size: 0.8rem;
+    color: #9d96c4;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.select-btn {
+    margin-top: auto;
+    color: white;
+    padding: 0.75rem;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.select-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.select-btn:hover::before {
+    opacity: 1;
+}
+
+.select-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive - mobile first */
+@media (max-width: 480px) {
+    .card-select {
+        padding: 1.2rem 0.8rem;
+        gap: 1.2rem;
+    }
+
+    .cards-grid {
+        gap: 1rem;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .char-card-wrap {
+        width: 100%;
+        max-width: 340px;
+        height: 320px;
+    }
+
+    .card-char-image {
+        width: 100px;
+        height: 100px;
+    }
+
+    .card-name {
+        font-size: 1.4rem;
+    }
+
+    .select-btn {
+        padding: 0.85rem;
+        font-size: 0.92rem;
+        min-height: 48px;
+    }
+}
